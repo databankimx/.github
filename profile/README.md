@@ -122,7 +122,7 @@ notepad setup.json
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 ```
 
-### If using a different base path, replace `<BASE_DIR>` with your path and run this:
+#### If using a different base path, replace `<BASE_DIR>` with your path and run this:
 
 ```bash
 # Run the setup
