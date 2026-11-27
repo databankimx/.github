@@ -62,39 +62,86 @@ Our public repositories are structured, self-paced training courses. Each one is
 
 ## Getting started
 
-1. Pick the repository that matches what you want to learn.
-2. Clone it and follow the lessons in order. Each lesson folder builds on the one before it.
-3. Each repository includes a GUI "Lesson Runner" that can be used to easily navigate the lessons.
-4. Alternately, you can run the example projects directly from the repository files to reinforce each concept.
+There are three methods available to set up a tutorial.
 
-```bash
-# C
-git clone https://github.com/databankimx/training-c
+Note: These are currently Windows-only.
 
-# C++
-git clone https://github.com/databankimx/training-c-plus-plus
+### Full Automation (if you don't have Git currently set up)
 
-# C# and OnBase
-git clone https://github.com/databankimx/training-csharp-and-onbase.git
+This process will copy the repository to a subfolder of `C:\Development\training` and install all necessary software and extensions for the tutorial's lesson runner.
 
-# Java
-git clone https://github.com/databankimx/training-c-java
+1. Obtain the desired tutorial's GitHub slug name (part of the URL - `training-ai-assisted-coding`, e.g.)
+2. Open PowerShell using "Run as Administrator"
+3. Run the script below, replacing `<TUTORIAL>` with the slug from step 1
 
-# JavaScript
-git clone https://github.com/databankimx/training-c-javascript
+```pwsh
+# Obtain the load tutorial script
+irm https://raw.githubusercontent.com/databankimx/training-shared-template/main/load-tutorial.ps1 -OutFile "$env:TEMP\load-tutorial.ps1"
 
-# Python
-git clone https://github.com/databankimx/training-python.git
-
-# Ruat
-git clone https://github.com/databankimx/training-rust
-
-# TypeScript
-git clone https://github.com/databankimx/training-typescript
-
-# AI-Assisted Coding
-git clone https://github.com/databankimx/training-ai-assisted-coding
-
-# Markdown
-git clone https://github.com/databankimx/training-markdown
+# Perform automated setup
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\load-tutorial.ps1" -RepoUrl https://github.com/databankimx/<TUTORIAL>.git
 ```
+
+---
+
+### Automated Setup from Local Repo (assumes you already have Git installed and set up)
+
+In this process, you can pull the existing repository and then run its internal setup script to install all necessary software and extensions for the tutorial's lesson runner.
+
+1. Obtain the desired tutorial's GitHub slug name (part of the URL - `training-ai-assisted-coding`, e.g.)
+2. Open PowerShell using "Run as Administrator"
+3. If you will use the default base directory `C:\Development\training` run the following:
+
+```pwsh
+# Create the base folder if it doesn't exist yet
+New-Item -ItemType Directory -Force -Path C:\Development\training | Out-Null
+```
+
+4. To clone the repo, run the script below, replacing `<TUTORIAL>` with the slug from step 1. If you're using a different base directory, replace `C:\Development\training` with your path
+
+```pwsh
+# Go there and clone the tutorial
+cd C:\Development\training
+git clone https://github.com/databankimx/<TUTORIAL>.git
+cd <TUTORIAL>
+```
+
+5. If desired, edit the setup configuration, which determines what software will be auto-installed
+
+```pwsh
+# Optional: edit setup.json before installations
+notepad setup.json
+```
+
+6. Save the configuration if you edited it, then run the setup script
+
+#### If using the default base path, run this:
+
+```pwsh
+# Run the setup
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+### If using a different base path, replace `<BASE_DIR>` with your path and run this:
+
+```pwsh
+# Run the setup
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -BaseDirectory <BASE_DIR>
+```
+
+---
+
+### Manual Setup from Local Repo
+
+If you want to do everything manually, you can pull the repository and set up software on your own
+
+1. Obtain the desired tutorial's GitHub slug name (part of the URL - `training-ai-assisted-coding`, e.g.)
+2. Run the script below, replacing `<TUTORIAL>` with the slug from step 1
+
+```pwsh
+git clone https://github.com/databankimx/<TUTORIAL>.git
+```
+
+3. Review README.md and QUICKSTART.md in the repository for instructions for manual setup.
+
+---
