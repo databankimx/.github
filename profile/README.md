@@ -68,7 +68,7 @@ Note: These are currently Windows-only.
 
 ### Full Automation (if you don't have Git currently set up)
 
-This process will copy the repository to a subfolder of `C:\Development\training` and install all necessary software and extensions for the tutorial's lesson runner.
+This process will install Git and copy the repository to a subfolder of `C:\Development\training` and install all necessary software and extensions for the tutorial's lesson runner.
 
 1. Obtain the desired tutorial's GitHub slug name (part of the URL - `training-ai-assisted-coding`, e.g.)
 2. Open PowerShell using "Run as Administrator"
