@@ -74,7 +74,7 @@ This process will copy the repository to a subfolder of `C:\Development\training
 2. Open PowerShell using "Run as Administrator"
 3. Run the script below, replacing `<TUTORIAL>` with the slug from step 1
 
-```pwsh
+```bash
 # Obtain the load tutorial script
 irm https://raw.githubusercontent.com/databankimx/training-shared-template/main/load-tutorial.ps1 -OutFile "$env:TEMP\load-tutorial.ps1"
 
@@ -92,14 +92,14 @@ In this process, you can pull the existing repository and then run its internal 
 2. Open PowerShell using "Run as Administrator"
 3. If you will use the default base directory `C:\Development\training` run the following:
 
-```pwsh
+```bash
 # Create the base folder if it doesn't exist yet
 New-Item -ItemType Directory -Force -Path C:\Development\training | Out-Null
 ```
 
 4. To clone the repo, run the script below, replacing `<TUTORIAL>` with the slug from step 1. If you're using a different base directory, replace `C:\Development\training` with your path
 
-```pwsh
+```bash
 # Go there and clone the tutorial
 cd C:\Development\training
 git clone https://github.com/databankimx/<TUTORIAL>.git
@@ -108,7 +108,7 @@ cd <TUTORIAL>
 
 5. If desired, edit the setup configuration, which determines what software will be auto-installed
 
-```pwsh
+```bash
 # Optional: edit setup.json before installations
 notepad setup.json
 ```
@@ -117,14 +117,14 @@ notepad setup.json
 
 #### If using the default base path, run this:
 
-```pwsh
+```bash
 # Run the setup
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 ```
 
 ### If using a different base path, replace `<BASE_DIR>` with your path and run this:
 
-```pwsh
+```bash
 # Run the setup
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -BaseDirectory <BASE_DIR>
 ```
@@ -138,7 +138,7 @@ If you want to do everything manually, you can pull the repository and set up so
 1. Obtain the desired tutorial's GitHub slug name (part of the URL - `training-ai-assisted-coding`, e.g.)
 2. Run the script below, replacing `<TUTORIAL>` with the slug from step 1
 
-```pwsh
+```bash
 git clone https://github.com/databankimx/<TUTORIAL>.git
 ```
 
