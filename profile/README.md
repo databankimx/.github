@@ -16,7 +16,7 @@ Our public repositories are structured, self-paced training courses. Each one is
 
 ## Public repositories
 
-### Tutorial Toolkit
+### Setup Shortcut
 
 | Repository | Focus | Language | License |
 | --- | --- | --- | --- |
