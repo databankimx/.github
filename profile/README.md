@@ -16,6 +16,12 @@ Our public repositories are structured, self-paced training courses. Each one is
 
 ## Public repositories
 
+### Tutorial Toolkit
+
+| Repository | Focus | Language | License |
+| --- | --- | --- | --- |
+| [training-setup-utility](https://github.com/databankimx/training-setup-utility) | GUI Installer for DataBank Tutorials | C# | MIT |
+
 ### Language Lineup
 
 | Repository | Focus | Language | License |
