@@ -62,11 +62,19 @@ Our public repositories are structured, self-paced training courses. Each one is
 
 ## Getting started
 
-There are three methods available to set up a tutorial.
+There are four methods available to set up a tutorial.
 
 Note: These are currently Windows-only.
 
-### Full Automation (if you don't have Git currently set up)
+### Use the Tutorial Setup Utility
+
+We have provided a GUI setup utility to install prerequisites and configure the lessons for any of the tutorials.
+
+1. Download the utility installer or ZIP file from here [Release v1.0.0](https://github.com/databankimx/training-setup-utility/releases/tag/v1.0.0)
+2. Run the installer (or unzip the utility ZIP file - it doesn't require installation) on your PC
+3. Follow the steps in the [User Guide](https://github.com/databankimx/training-setup-utility/blob/main/USER-GUIDE.md)
+
+### Full Automation in PowerShell (if you don't have Git currently set up)
 
 This process will install Git and copy the repository to a subfolder of `C:\Development\training` and install all necessary software and extensions for the tutorial's lesson runner.
 
